@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Booth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎬 Movie Booth</h1>
+    <input type="text" id="searchBar" placeholder="Search movies...">
+  </header>
+
+  <!-- Featured Movie Section -->
+  <section class="featured">
+    <img src="https://via.placeholder.com/1200x400?text=Dune:+Part+Two+(2024)" alt="Featured Movie">
+    <div class="featured-info">
+      <h2>Dune: Part Two (2024)</h2>
+      <p>Paul Atreides unites with the Fremen to avenge his family and bring balance to the universe.</p>
+      <button>Watch Trailer</button>
+    </div>
+  </section>
+
+  <!-- Genre Navigation -->
+  <nav class="genres">
+    <button class="active">All</button>
+    <button>Action</button>
+    <button>Comedy</button>
+    <button>Drama</button>
+    <button>Sci-Fi</button>
+    <button>Horror</button>
+    <button>Romance</button>
+    <button>Animation</button>
+    <button>Thriller</button>
+    <button>Adventure</button>
+  </nav>
+
+  <!-- Movie Grid -->
+  <main class="movie-grid">
+    <div class="movie-card" data-genre="Action">
+      <img src="images/avengers.jpg.jpg" alt="Avengers Endgame">
+      <h3>Avengers: Endgame</h3>
+      <p>Action • 2019</p>
+    </div>
+
+    <div class="movie-card" data-genre="Drama">
+      <img src="" alt="Oppenheimer">
+      <h3>Oppenheimer</h3>
+      <p>Drama • 2023</p>
+    </div>
+
+    <div class="movie-card" data-genre="Sci-Fi">
+      <img src="https://via.placeholder.com/250x370?text=Interstellar" alt="Interstellar">
+      <h3>Interstellar</h3>
+      <p>Sci-Fi • 2014</p>
+    </div>
+
+    <div class="movie-card" data-genre="Comedy">
+      <img src="https://via.placeholder.com/250x370?text=Free+Guy" alt="Free Guy">
+      <h3>Free Guy</h3>
+      <p>Comedy • 2021</p>
+    </div>
+
+    <div class="movie-card" data-genre="Romance">
+      <img src="https://via.placeholder.com/250x370?text=La+La+Land" alt="La La Land">
+      <h3>La La Land</h3>
+      <p>Romance • 2016</p>
+    </div>
+
+    <div class="movie-card" data-genre="Horror">
+      <img src="https://via.placeholder.com/250x370?text=A+Quiet+Place" alt="A Quiet Place">
+      <h3>A Quiet Place</h3>
+      <p>Horror • 2018</p>
+    </div>
+
+    <div class="movie-card" data-genre="Animation">
+      <img src="https://via.placeholder.com/250x370?text=Inside+Out+2" alt="Inside Out 2">
+      <h3>Inside Out 2</h3>
+      <p>Animation • 2024</p>
+    </div>
+
+    <div class="movie-card" data-genre="Thriller">
+      <img src="https://via.placeholder.com/250x370?text=Joker" alt="Joker">
+      <h3>Joker</h3>
+      <p>Thriller • 2019</p>
+    </div>
+
+    <div class="movie-card" data-genre="Adventure">
+      <img src="https://via.placeholder.com/250x370?text=Uncharted" alt="Uncharted">
+      <h3>Uncharted</h3>
+      <p>Adventure • 2022</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Movie Booth | Designed by Keith</p>
+  </footer>
+
+  <script>
+    // Movie Search
+    const searchBar = document.getElementById('searchBar');
+    const movieCards = document.querySelectorAll('.movie-card');
+
+    searchBar.addEventListener('input', e => {
+      const value = e.target.value.toLowerCase();
+      movieCards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(value) ? 'block' : 'none';
+      });
+    });
+
+    // Genre Filter
+    const genreButtons = document.querySelectorAll('.genres button');
+    genreButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.genres .active').classList.remove('active');
+        btn.classList.add('active');
+        const genre = btn.innerText;
+        movieCards.forEach(card => {
+          card.style.display = (genre === 'All' || card.dataset.genre === genre) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
